@@ -1,0 +1,36 @@
+title: Suspicious PowerShell Encoded Command
+id: 8b14a7dc-b28c-4f46-80b0-aed6e52fb823
+status: experimental
+description: Detects PowerShell execution with encoded command parameters often used for obfuscation.
+author: Antonio Baldi
+date: 2026-07-06
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_flags:
+    CommandLine|contains:
+      - ' -enc '
+      - ' -encodedcommand '
+      - ' /enc '
+      - ' /encodedcommand '
+  condition: selection_img and selection_flags
+fields:
+  - UtcTime
+  - Image
+  - CommandLine
+  - ParentImage
+  - User
+falsepositives:
+  - Administrative scripts that legitimately pass encoded commands.
+level: medium
+tags:
+  - attack.execution
+  - attack.t1059.001
+

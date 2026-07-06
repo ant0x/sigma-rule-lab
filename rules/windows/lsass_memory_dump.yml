@@ -1,0 +1,39 @@
+title: Possible LSASS Memory Dump
+id: 74fd4d86-11c0-4b33-b3db-41f6b8f1df22
+status: experimental
+description: Detects command lines commonly used to dump LSASS process memory.
+author: Antonio Baldi
+date: 2026-07-06
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_procdump:
+    Image|endswith:
+      - '\procdump.exe'
+      - '\procdump64.exe'
+    CommandLine|contains|all:
+      - 'lsass'
+      - '.dmp'
+  selection_comsvcs:
+    Image|endswith: '\rundll32.exe'
+    CommandLine|contains|all:
+      - 'comsvcs.dll'
+      - 'MiniDump'
+      - 'lsass'
+  condition: selection_procdump or selection_comsvcs
+fields:
+  - UtcTime
+  - Image
+  - CommandLine
+  - ParentImage
+  - User
+falsepositives:
+  - Memory collection by EDR or forensic teams during approved incident response.
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+

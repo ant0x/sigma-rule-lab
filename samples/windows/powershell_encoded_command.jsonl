@@ -1,0 +1,3 @@
+{"UtcTime":"2026-07-06T10:12:31Z","Image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"powershell.exe -NoP -EncodedCommand SQBFAFgA","ParentImage":"C:\\Windows\\System32\\cmd.exe","User":"LAB\\analyst"}
+{"UtcTime":"2026-07-06T10:16:44Z","Image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"powershell.exe -ExecutionPolicy Bypass -File C:\\Admin\\healthcheck.ps1","ParentImage":"C:\\Windows\\explorer.exe","User":"LAB\\admin"}
+

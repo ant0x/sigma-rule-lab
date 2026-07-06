@@ -1,0 +1,40 @@
+title: Suspicious Scheduled Task Creation
+id: 24446f5d-4536-4b09-8f2a-99e885bbd042
+status: experimental
+description: Detects scheduled task creation from command line with execution parameters that may indicate persistence.
+author: Antonio Baldi
+date: 2026-07-06
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains|all:
+      - ' /create '
+      - ' /tn '
+      - ' /tr '
+  suspicious_paths:
+    CommandLine|contains:
+      - '\AppData\'
+      - '\ProgramData\'
+      - '\Temp\'
+      - 'powershell'
+      - 'cmd.exe'
+  condition: selection and suspicious_paths
+fields:
+  - UtcTime
+  - Image
+  - CommandLine
+  - ParentImage
+  - User
+falsepositives:
+  - Software installers and endpoint management tools.
+level: medium
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1053.005
+
